@@ -1,7 +1,7 @@
 # The Anatomy Game
 Learn anatomy in a fun way: solve a 6-level clinical mystery about a tibial fracture.
 
-**Play in your browser:** https://YOURNAME.github.io/anatomy-game/
+**Play in your browser:** https://DeepZJ.github.io/anatomy-game/
 
 Concept: Warunie Kosgallana
 Developed by: Deepan Jayapala
