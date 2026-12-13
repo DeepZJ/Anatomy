@@ -308,6 +308,24 @@ function show_infobox() {
     });
     a.addEventListener("error", function () { console.error("music.mp3 could not be loaded"); });
     window.anatomy_mute = function (m) { a.muted = !!m; };
+    // Mute toggle: speaker icon (top right) and M key
+var GAME_W = 1000, GAME_H = 700, ICON = {x: 948, y: 10, w: 36, h: 34};
+function onIcon(ev) {
+    var c = document.getElementById("canvas") || document.querySelector("canvas");
+    if (!c) return false;
+    var r = c.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var scale = Math.min(r.width / GAME_W, r.height / GAME_H);
+    var ox = r.left + (r.width - GAME_W * scale) / 2, oy = r.top + (r.height - GAME_H * scale) / 2;
+    var x = (ev.clientX - ox) / scale, y = (ev.clientY - oy) / scale;
+    return x >= ICON.x && x <= ICON.x + ICON.w && y >= ICON.y && y <= ICON.y + ICON.h;
+}
+document.addEventListener("pointerdown", function (ev) {
+    if (onIcon(ev)) a.muted = !a.muted;
+}, true);
+document.addEventListener("keydown", function (ev) {
+    if (!ev.repeat && (ev.key === "m" || ev.key === "M")) a.muted = !a.muted;
+}, true);
 })();
 </script>
 
